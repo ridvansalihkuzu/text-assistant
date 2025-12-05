@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Text Assistant",
+  "version": "0.7",
+  "description": "Text Assistant adds an AI writing sidebar and context menu so you can rewrite, summarize, change tone, or reformat highlighted text with your own OpenAI or Claude models on any webpage. Instantly transform your writing with custom prompts, professional tone adjustments, grammar fixes, and more—all while keeping your content private by using your own API keys.",
+  "data_collection_permissions": {
+    "collects_user_data": false,
+    "stores_data": false,
+    "shares_data": false,
+    "disclosure": "Text Assistant only sends the text you highlight plus the instruction you provide to the OpenAI API to generate the requested rewrite. Nothing else is logged or shared."
+  },
+  "short_name": "Text Assistant",
+  "permissions": ["contextMenus", "activeTab", "storage"],
+  "host_permissions": [
+    "https://api.openai.com/*",
+    "https://api.anthropic.com/*"
+  ],
+
+  "icons": {
+    "16": "icons/text-assistant.png",
+    "32": "icons/text-assistant.png",
+    "48": "icons/text-assistant.png",
+    "128": "icons/text-assistant.png"
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/text-assistant.png",
+        "icons/text-assistant-white.png"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}
